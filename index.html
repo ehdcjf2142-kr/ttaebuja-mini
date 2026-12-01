@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#127a86">
+  <meta name="description" content="초소형 때부자 — 1분 또는 3분 동안 이어지는 목욕탕 때밀이 아케이드">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no, date=no, address=no">
+  <title>초소형 때부자</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23187a44'/%3E%3Cpath d='M8 16h48M8 28h48M8 40h48M8 52h48M20 8v48M32 8v48M44 8v48' stroke='%23d8ffe8' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="bath-bg" aria-hidden="true">
+    <span class="steam steam-a"></span>
+    <span class="steam steam-b"></span>
+    <span class="steam steam-c"></span>
+  </div>
+
+  <main class="cabinet" id="app">
+    <section class="screen" id="screen" tabindex="-1" aria-label="목욕탕 영업장">
+      <div class="title-overlay" id="title" role="dialog" aria-modal="true" aria-labelledby="brand-title">
+        <div class="title-card">
+          <svg class="brand-art" viewBox="0 0 320 132" aria-hidden="true">
+            <circle cx="42" cy="34" r="13" fill="#ffffff" opacity=".9"/>
+            <circle cx="38" cy="30" r="3.5" fill="#ffffff"/>
+            <circle cx="286" cy="28" r="9" fill="#e7f8ff"/>
+            <circle cx="304" cy="48" r="5" fill="#ffffff" opacity=".85"/>
+            <circle cx="22" cy="86" r="6" fill="#ffffff" opacity=".75"/>
+            <g transform="translate(28 46)">
+              <path d="M10 42c8-30 78-32 86-2 4 18-12 30-44 32S6 62 10 42z" fill="#f7a8c2"/>
+              <path d="M24 36c16-14 52-12 66 4" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+              <path d="M22 24c10-16 24-14 32 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <g transform="translate(214 28)">
+              <rect x="10" y="8" width="64" height="86" rx="12" fill="#1f8a4c"/>
+              <path d="M10 26h64M10 42h64M10 58h64M10 74h64M26 8v86M42 8v86M58 8v86" stroke="#d7ffe8" stroke-width="2.2" opacity=".9"/>
+              <path d="M18 16h22" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            </g>
+            <g transform="translate(112 8)">
+              <ellipse cx="48" cy="112" rx="30" ry="7" fill="rgba(16,48,54,.12)"/>
+              <circle cx="48" cy="62" r="42" fill="#f4fcff"/>
+              <circle cx="48" cy="62" r="42" fill="#d9f4ff" opacity=".45"/>
+              <path d="M16 56c8-30 56-30 64 2-8-18-54-18-64-2z" fill="#1f8a4c"/>
+              <ellipse cx="48" cy="50" rx="20" ry="9" fill="#3cb87a"/>
+              <circle cx="34" cy="66" r="3.3" fill="#16383e"/>
+              <circle cx="62" cy="66" r="3.3" fill="#16383e"/>
+              <path d="M34 78c6 7 22 7 28 0" fill="none" stroke="#16383e" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="22" cy="76" rx="6" ry="3.2" fill="#ffb3c7"/>
+              <ellipse cx="74" cy="76" rx="6" ry="3.2" fill="#ffb3c7"/>
+              <circle cx="70" cy="24" r="7" fill="#ffffff" opacity=".95"/>
+            </g>
+          </svg>
+
+          <div class="brand">
+            <p class="brand-kicker">목욕탕 아케이드</p>
+            <p class="brand-title" id="brand-title">초소형 때부자</p>
+          </div>
+
+          <div class="modes">
+            <button type="button" class="mode mode-quick" data-mode="60">
+              <span class="mode-copy">
+                <span class="mode-name">1분 맛보기 영업</span>
+                <span class="mode-best"><strong id="best-60">아직 기록 없음</strong></span>
+              </span>
+              <span class="mode-go" aria-hidden="true">시작</span>
+            </button>
+            <button type="button" class="mode mode-full" data-mode="180">
+              <span class="mode-copy">
+                <span class="mode-name">3분 정식 영업</span>
+                <span class="mode-best"><strong id="best-180">아직 기록 없음</strong></span>
+              </span>
+              <span class="mode-go" aria-hidden="true">시작</span>
+            </button>
+          </div>
+
+          <ol class="how">
+            <li>
+              <span class="how-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4.5 6.5h11a2 2 0 0 1 2 2v6.2a2 2 0 0 1-2 2H10l-3.2 2.6v-2.6H4.5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2z" fill="#ffffff" stroke="#1f8a4c" stroke-width="1.6"/>
+                  <path d="M7 10.5h7M7 13.4h4.2" stroke="#1f8a4c" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>말풍선 보고 타월 고르기</span>
+            </li>
+            <li>
+              <span class="how-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3.5 15.5c2.2-3.4 3.6-3.4 5.4 0s3.2 3.4 5 0 3.4-3.4 5.2 0" fill="none" stroke="#0f7a3a" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M6 8.2c1.5 2.2 2.8 2.2 4.2 0" fill="none" stroke="#e56b90" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M14.2 6.4c1.3 1.8 2.4 1.8 3.6 0" fill="none" stroke="#3aa0d8" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>쓱쓱 문질러 때 밀기</span>
+            </li>
+            <li>
+              <span class="how-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4.8 13.2c.4-4.2 3.4-7 7.2-7s6.8 2.8 7.2 7" fill="#c5e9fb"/>
+                  <path d="M4.8 13.2c.4-4.2 3.4-7 7.2-7s6.8 2.8 7.2 7" fill="none" stroke="#0b6ea8" stroke-width="1.5"/>
+                  <ellipse cx="12" cy="13.2" rx="7.2" ry="2.7" fill="#f3fbff" stroke="#0b6ea8" stroke-width="1.4"/>
+                  <path d="M17.6 11.2c1.8-.2 3.2.8 3.2 2.2" fill="none" stroke="#0b6ea8" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>물 바가지로 헹구기</span>
+            </li>
+          </ol>
+          <p class="save-note">최고 기록은 이 기기에만 저장돼요.</p>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" inert>
+        <header class="hud">
+          <div class="sign">
+            <span class="screw screw-a" aria-hidden="true"></span>
+            <span class="screw screw-b" aria-hidden="true"></span>
+            <span class="screw screw-c" aria-hidden="true"></span>
+            <span class="screw screw-d" aria-hidden="true"></span>
+            <span class="sign-mark" aria-hidden="true">탕</span>
+            <div class="sign-copy">
+              <p class="sign-shop">동네 목욕탕</p>
+              <h1 class="sign-title">초소형 때부자</h1>
+            </div>
+            <div class="sign-side">
+              <button type="button" class="mute" id="mute" aria-pressed="false" aria-label="소리 끄기" title="소리 끄기">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.8 9.2h3.3L11 5.4v13.2l-3.9-3.6H3.8z" fill="currentColor"/>
+                  <path class="mute-wave" d="M14 9.1a4.3 4.3 0 0 1 0 5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <path class="mute-wave" d="M16.3 6.8a7.2 7.2 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <path class="mute-slash" d="M5 5.2 19 18.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <p class="sign-open" id="shop-state">준비중</p>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat stat-time">
+              <span class="stat-label">영업</span>
+              <strong id="timer" class="lcd" translate="no">00:00</strong>
+            </div>
+            <div class="stat stat-money">
+              <span class="stat-label">매출액</span>
+              <strong id="revenue" translate="no">₩0</strong>
+            </div>
+            <div class="stat stat-combo" id="combo-stat">
+              <span class="stat-label"><span>콤보</span><em id="combo">0</em></span>
+            <span class="combo-bar" aria-hidden="true"><span id="combo-fill"></span></span>
+          </div>
+        </div>
+        <div class="tally">
+          <p><span>씻긴 손님</span> <strong id="served">0명</strong></p>
+          <p><span>때 무게</span> <strong id="grams">0g</strong></p>
+        </div>
+        <p class="fever-banner" id="fever-banner" role="status" hidden>🔥 황금 거품 피버!! 아무 타월로나 초고속 2배!</p>
+      </header>
+
+        <aside class="queue" id="queue" aria-label="대기 손님">
+          <div class="queue-label" aria-hidden="true">
+            <span>대기</span>
+            <b id="queue-count">3</b>
+          </div>
+          <div class="bench-pad" id="bench"></div>
+        </aside>
+
+        <div class="playfield" id="playfield">
+          <div class="gold-bubbles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="bed-wrap" id="bed-wrap">
+            <div class="bed-top">
+              <div class="meters">
+                <div class="meter" id="dirt-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="때 제거 진행도">
+                  <span>때</span>
+                  <span class="meter-track"><span id="dirt-fill"></span></span>
+                  <b id="dirt-pct">0%</b>
+                </div>
+                <div class="meter" id="patience-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="손님 인내심">
+                  <span>인내</span>
+                  <span class="meter-track"><span id="patience-fill"></span></span>
+                  <b id="patience-pct">100%</b>
+                </div>
+              </div>
+              <div class="bubble" id="order" data-want="italy">
+                <span class="bubble-ico" id="bubble-ico" aria-hidden="true">
+                  <svg viewBox="0 0 64 48">
+                    <rect x="6" y="6" width="52" height="36" rx="7" fill="#1f8a4c"/>
+                    <path d="M6 16h52M6 26h52M6 36h52M18 6v36M30 6v36M42 6v36M54 6v36" stroke="#d7ffe8" stroke-width="1.7" opacity=".92"/>
+                  </svg>
+                </span>
+                <span class="bubble-copy" id="bubble-copy">이태리로 박박!</span>
+              </div>
+            </div>
+            <div class="bed" id="bed">
+              <p class="sr-only" id="bed-desc">때밀이 침대. 영업이 시작되면 손님이 누워요.</p>
+              <div class="customer" id="customer">
+                <div class="customer-tilt" id="customer-tilt">
+                  <div class="customer-pop" id="customer-pop"></div>
+                </div>
+              </div>
+              <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <footer class="tray" id="tray" role="toolbar" aria-label="도구 선택">
+          <button type="button" class="tool" data-tool="italy" aria-pressed="false" aria-label="초록 이태리타월">
+            <span class="tool-ico" aria-hidden="true">
+              <svg viewBox="0 0 64 48">
+                <rect x="6" y="6" width="52" height="36" rx="7" fill="#1f8a4c"/>
+                <path d="M6 16h52M6 26h52M6 36h52M18 6v36M30 6v36M42 6v36M54 6v36" stroke="#d7ffe8" stroke-width="1.7" opacity=".92"/>
+                <path d="M12 12h16" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+              </svg>
+            </span>
+            <span class="tool-name">이태리타월</span>
+          </button>
+          <button type="button" class="tool" data-tool="soft" aria-pressed="false" aria-label="분홍 부드러운 타월">
+            <span class="tool-ico" aria-hidden="true">
+              <svg viewBox="0 0 64 48">
+                <path d="M6 32c4-20 48-22 52 0 2 12-8 14-26 14S4 44 6 32z" fill="#f7a8c2"/>
+                <path d="M12 30c12-12 32-10 42 2" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+                <path d="M14 20c8-10 18-10 26 0" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>
+              </svg>
+            </span>
+            <span class="tool-name">부드러운 타월</span>
+          </button>
+          <button type="button" class="tool" data-tool="water" aria-pressed="false" aria-label="물 바가지 헹구기">
+            <span class="tool-ico" aria-hidden="true">
+              <svg viewBox="0 0 64 48">
+                <path d="M8 28c2-14 12-20 24-20s22 6 24 20" fill="#7ec8f0"/>
+                <path d="M8 28c2-14 12-20 24-20s22 6 24 20" fill="none" stroke="#0b6ea8" stroke-width="2.2"/>
+                <ellipse cx="32" cy="28" rx="24" ry="9" fill="#d7f1ff" stroke="#0b6ea8" stroke-width="2.2"/>
+                <ellipse cx="26" cy="26" rx="8" ry="3" fill="#ffffff" opacity=".85"/>
+                <path d="M50 18c8 1 12 6 11 12" fill="none" stroke="#0b6ea8" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="tool-name">물 바가지</span>
+          </button>
+        </footer>
+      </div>
+
+      <p class="banner" id="banner" role="status"></p>
+      <div class="scrubber" id="scrubber" hidden></div>
+
+      <div class="title-overlay is-hidden" id="result" aria-hidden="true" inert>
+        <div class="result-sheet" id="result-sheet" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="result-title">
+          <h2 class="sr-only" id="result-title">오늘의 목욕탕 영업 영수증</h2>
+          <article class="receipt">
+            <header class="receipt-head">
+              <p class="receipt-shop">초소형 때부자 목욕탕</p>
+              <p class="receipt-doc">(영업 정산서)</p>
+              <p class="receipt-when" id="r-when"></p>
+              <p class="receipt-mode" id="r-mode"></p>
+            </header>
+            <section class="receipt-hero">
+              <p class="receipt-kicker">총 매출액</p>
+              <p class="receipt-money" id="r-money">₩0</p>
+              <p class="receipt-best" id="r-best">최고 기록 아직 없음</p>
+              <p class="record-stamp" id="r-stamp" hidden>NEW RECORD!</p>
+            </section>
+            <ul class="receipt-rows">
+              <li><span>씻겨낸 손님</span><i class="leader" aria-hidden="true"></i><b id="r-served">0명</b></li>
+              <li><span>화내며 나간 손님</span><i class="leader" aria-hidden="true"></i><b id="r-angry">0명</b></li>
+              <li><span>오늘 밀어낸 총 때 무게</span><i class="leader" aria-hidden="true"></i><b id="r-grams">0g</b></li>
+            </ul>
+            <p class="receipt-quip" id="r-quip"></p>
+            <ul class="receipt-rows receipt-rows-tail">
+              <li><span>최대 연속 콤보</span><i class="leader" aria-hidden="true"></i><b id="r-combo">0연속</b></li>
+            </ul>
+            <section class="receipt-honor">
+              <p class="receipt-kicker">획득 칭호</p>
+              <p class="sr-only" id="r-rank"></p>
+              <div class="seal" id="r-seal" data-ink="blue" aria-hidden="true">
+                <span id="r-seal-a"></span>
+                <span id="r-seal-b"></span>
+              </div>
+            </section>
+            <section class="receipt-note">
+              <p class="receipt-kicker">오늘의 손님 베스트 한 줄 후기</p>
+              <p class="receipt-review" id="r-review"></p>
+            </section>
+            <p class="receipt-thanks">감사합니다 · 또 오세요</p>
+          </article>
+          <div class="result-actions">
+            <div class="result-pair">
+              <button type="button" class="act" id="save-shot">영수증 사진 저장</button>
+              <button type="button" class="act" id="copy-result">결과 문구 복사</button>
+            </div>
+            <button type="button" class="again" id="replay">다시 영업하기</button>
+            <button type="button" class="act act-quiet" id="to-title">모드 고르기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="shot-modal" id="shot-modal" hidden aria-hidden="true">
+    <div class="shot-card" role="dialog" aria-modal="true" aria-labelledby="shot-help">
+      <img id="shot-img" alt="초소형 때부자 영업 영수증" draggable="true">
+      <p class="shot-help" id="shot-help">자동 저장이 안 되면 위 영수증 사진을 꾹 눌러 앨범에 저장하세요!</p>
+      <button type="button" class="again" id="shot-close">닫기</button>
+    </div>
+  </div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -350,7 +350,7 @@ function openShift(seconds) {
   shop.classList.remove("is-closed");
   paint();
   screen.classList.add("is-open");
-  showBanner(seconds === 60 ? "1분 맛보기 영업 시작" : "3분 정식 영업 시작");
+  showBanner("타월을 골라 주세요", false, 3200);
   screen.focus({ preventScroll: true });
 }
 
@@ -381,6 +381,8 @@ function showResult(summary) {
   }
   const sheet = byId("result-sheet");
   sheet.scrollTop = 0;
+  const receipt = sheet.querySelector(".receipt");
+  if (receipt) receipt.scrollTop = 0;
   result.classList.remove("is-hidden");
   result.inert = false;
   result.setAttribute("aria-hidden", "false");
@@ -393,6 +395,8 @@ function replaySame() {
   closeShot();
   session.pointerUp();
   session.stop();
+  report = null;
+  hideBanner();
   openShift(seconds);
 }
 
@@ -646,6 +650,7 @@ function bind() {
       return;
     }
     if (!session.chooseTool(tool)) return;
+    if (tool === "italy" || tool === "soft") hideBanner();
     applyEvents();
     paint();
   });
@@ -668,7 +673,7 @@ function bind() {
   screen.addEventListener("contextmenu", (event) => event.preventDefault());
 
   document.addEventListener("touchmove", (event) => {
-    if (event.target.closest("#title .title-card, #result .result-sheet, #shot-modal")) return;
+    if (event.target.closest("#title .title-card, #result .receipt, #shot-modal")) return;
     event.preventDefault();
   }, { passive: false });
 
